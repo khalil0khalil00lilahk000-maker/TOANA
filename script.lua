@@ -534,7 +534,6 @@ makeButton(scroll,"APPLY JUMP",function()
     applyJump()
 end)
 
-jumpButton = makeActionRow(scroll,"Jump","JUMP : OFF",toggleJump)
 
 --==================================================
 -- INFINITE JUMP
