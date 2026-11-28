@@ -527,15 +527,7 @@ local function applyJump()
     end
 end
 
-local function toggleJump()
-    jumpEnabled = not jumpEnabled
-    Config.Jump = jumpEnabled
-        and math.clamp(tonumber(jumpInput.Text) or 75,0,150)
-        or 50
 
-    applyJump()
-    jumpButton.Text = "JUMP : "..(jumpEnabled and "ON" or "OFF")
-end
 
 makeButton(scroll,"APPLY JUMP",function()
     Config.Jump = math.clamp(tonumber(jumpInput.Text) or 50,0,150)
