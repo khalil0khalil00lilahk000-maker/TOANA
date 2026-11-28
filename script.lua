@@ -155,7 +155,7 @@ local popupSubtitle = Instance.new("TextLabel")
 popupSubtitle.Size = UDim2.new(1,-30,0,38)
 popupSubtitle.Position = UDim2.fromOffset(15,58)
 popupSubtitle.BackgroundTransparency = 1
-popupSubtitle.Text = "Retrouve TOANA sur notre site et Discord !"
+popupSubtitle.Text = "Find TOANA on internet and Discord !"
 popupSubtitle.TextColor3 = Color3.fromRGB(190,185,205)
 popupSubtitle.TextSize = 12
 popupSubtitle.Font = Enum.Font.Gotham
@@ -178,7 +178,7 @@ local function makePopupButton(name,y,color,url)
     corner(button,9)
 
     button.MouseButton1Click:Connect(function()
-        popupSubtitle.Text = "Copier"
+        popupSubtitle.Text = "COPY"
 
         if typeof(setclipboard) == "function" then
             pcall(setclipboard,url)
@@ -187,14 +187,14 @@ local function makePopupButton(name,y,color,url)
 end
 
 makePopupButton(
-    "COPIER LE LIEN DU SITE",
+    "COPY INTERNET LINK",
     112,
     Color3.fromRGB(105,65,190),
     SITE_URL
 )
 
 makePopupButton(
-    "COPIER LE LIEN DISCORD",
+    "COPY DISCORD LINK",
     165,
     Color3.fromRGB(65,95,190),
     DISCORD_URL
@@ -460,7 +460,7 @@ local function makeActionRow(parent, feature, label, callback)
     bindButton.Position = UDim2.new(0.61,0,0,0)
     bindButton.BackgroundColor3 = Color3.fromRGB(75,55,115)
     bindButton.TextColor3 = Color3.new(1,1,1)
-    bindButton.Text = "DEFINIR"
+    bindButton.Text = "DEFINE"
     bindButton.Font = Enum.Font.GothamSemibold
     bindButton.TextSize = 11
     bindButton.Parent = row
@@ -487,7 +487,7 @@ end
 
 makeLabel(scroll,"MOUVEMENT")
 
-local speedInput = makeInput(scroll,"Vitesse (0-100)",16)
+local speedInput = makeInput(scroll,"Speed (0-100)",16)
 local speedButton
 
 local function applySpeed()
@@ -507,7 +507,7 @@ local function toggleSpeed()
     speedButton.Text = "SPEED : "..(speedEnabled and "ON" or "OFF")
 end
 
-makeButton(scroll,"APPLIQUER VITESSE",function()
+makeButton(scroll,"APPLY SPEED",function()
     Config.Speed = math.clamp(tonumber(speedInput.Text) or 16,0,100)
     applySpeed()
 end)
@@ -518,7 +518,7 @@ speedButton = makeActionRow(scroll,"Speed","SPEED : OFF",toggleSpeed)
 -- JUMP
 --==================================================
 
-local jumpInput = makeInput(scroll,"Puissance du saut (0-150)",50)
+local jumpInput = makeInput(scroll,"JUMP POWER (0-150)",50)
 local jumpButton
 
 local function applyJump()
@@ -539,7 +539,7 @@ local function toggleJump()
     jumpButton.Text = "JUMP : "..(jumpEnabled and "ON" or "OFF")
 end
 
-makeButton(scroll,"APPLIQUER SAUT",function()
+makeButton(scroll,"APPLY JUMP",function()
     Config.Jump = math.clamp(tonumber(jumpInput.Text) or 50,0,150)
     applyJump()
 end)
@@ -654,7 +654,7 @@ espButton = makeActionRow(scroll,"ESP","ESP : OFF",toggleESP)
 
 makeLabel(scroll,"TP")
 
-local targetInput = makeInput(scroll,"Nom du joueur","")
+local targetInput = makeInput(scroll,"PLAYER NAME","")
 
 local function teleportToPlayer()
     local target = Players:FindFirstChild(targetInput.Text)
@@ -680,7 +680,7 @@ local function savePosition()
     local root = getRoot()
     if root then
         savedPosition = root.CFrame
-        print("TOANA : Position enregistree")
+        print("TOANA : SAVE POSITION")
     end
 end
 
@@ -695,10 +695,10 @@ local function returnPosition()
     end
 end
 
-makeActionRow(scroll,"SavePosition","SAUVEGARDER POSITION",savePosition)
-makeActionRow(scroll,"ReturnPosition","RETOUR POSITION",returnPosition)
+makeActionRow(scroll,"SavePosition","SAVE POSITION",savePosition)
+makeActionRow(scroll,"ReturnPosition","RETURN POSITION",returnPosition)
 
-makeButton(scroll,"EFFACER MA POSITION",function()
+makeButton(scroll,"ERASE POSITION",function()
     savedPosition = nil
 end)
 
@@ -706,23 +706,7 @@ end)
 -- THEMES
 --==================================================
 
-makeLabel(scroll,"PERSONNALISATION")
 
-makeButton(scroll,"CHANGER COULEUR",function()
-    themeIndex = themeIndex % #themes + 1
-    Config.Theme = themes[themeIndex]
-
-    outline.Color = Config.Theme
-    floating.BackgroundColor3 = Config.Theme
-    popupStroke.Color = Config.Theme
-    refreshESP()
-
-    for _,obj in ipairs(scroll:GetChildren()) do
-        if obj:IsA("TextLabel") then
-            obj.TextColor3 = Config.Theme
-        end
-    end
-end)
 
 --==================================================
 -- KEYBOARD
@@ -736,7 +720,7 @@ UIS.InputBegan:Connect(function(input,processed)
 
             if input.KeyCode == Enum.KeyCode.Escape then
                 keyButtons[feature].Text =
-                    keybinds[feature] and keybinds[feature].Name or "DEFINIR"
+                    keybinds[feature] and keybinds[feature].Name or "DEFIND"
 
                 keyButtons[feature].BackgroundColor3 =
                     Color3.fromRGB(75,55,115)
