@@ -485,7 +485,7 @@ end
 -- SPEED
 --==================================================
 
-makeLabel(scroll,"MOUVEMENT")
+makeLabel(scroll,"MOVE")
 
 local speedInput = makeInput(scroll,"Speed (0-100)",16)
 local speedButton
