@@ -556,14 +556,14 @@ local function toggleInfiniteJump()
     infiniteJumpEnabled = not infiniteJumpEnabled
 
     infiniteJumpButton.Text =
-        "INFINITE JUMP : " ..
+        "FLY : " ..
         (infiniteJumpEnabled and "ON" or "OFF")
 end
 
 infiniteJumpButton = makeActionRow(
     scroll,
     "InfiniteJump",
-    "INFINITE JUMP : OFF",
+    "FLY : OFF",
     toggleInfiniteJump
 )
 
@@ -579,33 +579,6 @@ UIS.JumpRequest:Connect(function()
     end
 end)
 
---==================================================
--- FLY
---==================================================
-
-local flyInput = makeInput(scroll,"Vitesse du vol (10-100)",50)
-
-flyInput.FocusLost:Connect(function()
-    Config.FlySpeed = math.clamp(tonumber(flyInput.Text) or 50,10,100)
-end)
-
-local flyButton
-
-local function toggleFly()
-    Config.Fly = not Config.Fly
-    flyButton.Text = "FLY : "..(Config.Fly and "ON" or "OFF")
-    flyHeight = 0
-end
-
-flyButton = makeActionRow(scroll,"Fly","FLY : OFF",toggleFly)
-
-makeButton(scroll,"MONTER",function()
-    if Config.Fly then flyHeight = 1 end
-end)
-
-makeButton(scroll,"DESCENDRE",function()
-    if Config.Fly then flyHeight = -1 end
-end)
 
 --==================================================
 -- NOCLIP
