@@ -512,8 +512,6 @@ makeButton(scroll,"APPLY SPEED",function()
     applySpeed()
 end)
 
-speedButton = makeActionRow(scroll,"Speed","SPEED : OFF",toggleSpeed)
-
 --==================================================
 -- JUMP
 --==================================================
@@ -670,7 +668,7 @@ local function teleportToPlayer()
     end
 end
 
-makeActionRow(scroll,"TeleportPlayer","TP VERS JOUEUR",teleportToPlayer)
+makeActionRow(scroll,"TeleportPlayer","TP TO PLAYER",teleportToPlayer)
 
 --==================================================
 -- SAVE / RETURN POSITION
