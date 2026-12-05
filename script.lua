@@ -97,11 +97,12 @@ end
 
 local SITE_URL = "https://toana.ct.ws"
 local DISCORD_URL = "https://discord.gg/hqcuy33zTf"
+local SCRIPTBLOX_URL = "https://scriptblox.com/script/Universal-Script-TOANA-HUB-238658"
 
 local popup = Instance.new("Frame")
 popup.Name = "ToanaWelcomePopup"
-popup.Size = UDim2.fromOffset(360,245)
-popup.Position = UDim2.new(0.5,-180,0.5,-122)
+popup.Size = UDim2.fromOffset(360,300)
+popup.Position = UDim2.new(0.5,-180,0.5,-150)
 popup.BackgroundColor3 = Color3.fromRGB(18,13,30)
 popup.BorderSizePixel = 0
 popup.ZIndex = 100
@@ -113,7 +114,7 @@ popupStroke.Color = Config.Theme
 popupStroke.Thickness = 2
 popupStroke.Parent = popup
 
--- BARRE BLANCHE
+-- BARRE BLANCHE : TOUTE LA HAUTEUR DU POPUP
 local popupDragBar = Instance.new("Frame")
 popupDragBar.Size = UDim2.new(0,9,1,0)
 popupDragBar.Position = UDim2.new(0,-15,0,0)
@@ -199,7 +200,12 @@ makePopupButton(
     Color3.fromRGB(65,95,190),
     DISCORD_URL
 )
-
+makePopupButton(
+    "COPY SCRIPTBLOX LINK",
+    218,
+    Color3.fromRGB(230,105,45),
+    SCRIPTBLOX_URL
+)
 -- FERMETURE
 popupClose.MouseButton1Click:Connect(function()
     popup.Visible = false
