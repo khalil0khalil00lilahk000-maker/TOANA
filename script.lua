@@ -476,7 +476,7 @@ local function makeActionRow(parent, feature, label, callback)
 
     bindButton.MouseButton1Click:Connect(function()
         waitingForKey = feature
-        bindButton.Text = "APPUYER..."
+        bindButton.Text = "CLICK..."
         bindButton.BackgroundColor3 = Color3.fromRGB(180,110,40)
     end)
 
